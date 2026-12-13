@@ -8,7 +8,11 @@ app.use(express.json());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.get('/', (req, res) => res.redirect('/api-docs/'));
 
-const MONGO_URL = process.env.MONGO_URL || 'mongodb+srv://ahmedamrelsaharty50_db_user:1Pwy8qqjsuPhzSoE@minitwitter.kp3xkc4.mongodb.net/';
+const MONGO_URL = process.env.MONGO_URL;
+
+if (!MONGO_URL) {
+    throw new Error('MONGO_URL is missing from .env');
+}
 
 const schemaOptions = {
     versionKey: false,
