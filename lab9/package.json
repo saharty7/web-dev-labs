@@ -1,0 +1,1 @@
+{"name":"mini-twitter","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test test.js"},"engines":{"node":">=18"},"dependencies":{"dotenv":"^18.0.10","express":"^4.21.2","mongoose":"^9.13.2","swagger-ui-express":"^5.0.1"}}
